@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Portfolio - Nuhammad Shadam Alfito</title>
+
+<!-- FONT AWESOME -->
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#0f172a;
+    color:white;
+}
+
+/* SLIDER */
+
+.slider{
+    display:flex;
+    width:500%;
+    height:100vh;
+    transition:transform 0.7s ease-in-out;
+}
+
+.slide{
+    width:100vw;
+    height:100vh;
+    flex-shrink:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+}
+
+/* CARD */
+
+.card{
+    width:90%;
+    max-width:1000px;
+
+    background:#1e293b;
+
+    padding:50px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 40px rgba(0,0,0,0.5);
+
+    animation:fadeIn 1s ease;
+}
+
+/* HERO */
+
+.hero{
+    text-align:center;
+}
+
+.hero img{
+    width:170px;
+    height:170px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid #38bdf8;
+    margin-bottom:20px;
+}
+
+.hero h1{
+    font-size:60px;
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.hero h2{
+    font-size:28px;
+    margin-bottom:20px;
+    font-weight:normal;
+}
+
+.hero p{
+    color:#cbd5e1;
+    line-height:1.8;
+}
+
+/* TITLE */
+
+.title{
+    font-size:42px;
+    color:#38bdf8;
+    margin-bottom:30px;
+}
+
+/* TEXT */
+
+.card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+.card p{
+    line-height:1.8;
+    color:#e2e8f0;
+}
+
+.card ul{
+    padding-left:20px;
+}
+
+.card li{
+    margin-bottom:10px;
+}
+
+/* SKILLS */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.skill{
+    background:#38bdf8;
+    color:#0f172a;
+    padding:12px 18px;
+    border-radius:40px;
+    font-weight:bold;
+}
+
+/* BUTTONS */
+
+.nav-buttons{
+    position:fixed;
+    width:100%;
+    top:50%;
+    transform:translateY(-50%);
+
+    display:flex;
+    justify-content:space-between;
+
+    padding:0 20px;
+
+    z-index:999;
+}
+
+.btn{
+    width:60px;
+    height:60px;
+
+    border:none;
+    border-radius:50%;
+
+    background:#38bdf8;
+    color:#0f172a;
+
+    font-size:28px;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* SOCIAL MEDIA */
+
+.top-right{
+
+    position:fixed;
+
+    top:20px;
+    right:300px;
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    z-index:999;
+}
+
+.social-icon{
+
+    width:37px;
+    height:37px;
+
+    border-radius:50%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-decoration:none;
+
+    font-size:12px;
+
+    color:white;
+
+    transition:0.3s;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+/* LINKEDIN */
+
+.linkedin{
+    background:#0077b5;
+}
+
+/* WHATSAPP */
+
+.whatsapp{
+    background:#25D366;
+}
+
+/* INSTAGRAM */
+
+.instagram{
+    background:linear-gradient(
+    45deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5
+    );
+}
+
+/* EMAIL */
+
+.email{
+    background:#ffffff;
+    color:#ea4335;
+}
+
+.social-icon:hover{
+
+    transform:translateY(-5px) scale(1.1);
+
+    box-shadow:0 10px 25px rgba(56,189,248,0.5);
+}
+
+/* SEARCH */
+
+.search-container{
+    position:fixed;
+    top:20px;
+    right:20px;
+    z-index:999;
+}
+
+.search-box{
+    width:250px;
+    padding:12px 20px;
+
+    border:none;
+    outline:none;
+
+    border-radius:40px;
+
+    background:#1e293b;
+
+    color:white;
+
+    box-shadow:0 5px 20px rgba(0,0,0,0.4);
+}
+
+.search-box::placeholder{
+    color:#94a3b8;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero h1{
+        font-size:38px;
+    }
+
+    .hero h2{
+        font-size:22px;
+    }
+
+    .title{
+        font-size:30px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    .search-box{
+        width:170px;
+    }
+
+    .top-right{
+        right:210px;
+        gap:10px;
+    }
+
+    .social-icon{
+        width:30px;
+        height:30px;
+        font-size:15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SOCIAL MEDIA -->
+
+<div class="top-right">
+
+<!-- LINKEDIN -->
+
+<a href="https://linkedin.com/in/shadamalfito"
+target="_blank"
+class="social-icon linkedin">
+
+<i class="fab fa-linkedin-in"></i>
+
+</a>
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/6285167314594"
+target="_blank"
+class="social-icon whatsapp">
+
+<i class="fab fa-whatsapp"></i>
+
+</a>
+
+<!-- INSTAGRAM -->
+
+<a href="https://instagram.com/shdmalfto"
+target="_blank"
+class="social-icon instagram">
+
+<i class="fab fa-instagram"></i>
+
+</a>
+
+<!-- EMAIL -->
+
+<a href="mailto:shdamalfito@gmail.com"
+class="social-icon email">
+
+<i class="fas fa-envelope"></i>
+
+</a>
+
+</div>
+
+<!-- SEARCH -->
+
+<div class="search-container">
+
+<input
+type="text"
+id="searchInput"
+class="search-box"
+placeholder="Search keyword..."
+onkeyup="searchSlide()"
+>
+
+</div>
+
+<!-- BUTTON -->
+
+<div class="nav-buttons">
+
+<button class="btn" onclick="prevSlide()">❮</button>
+
+<button class="btn" onclick="nextSlide()">❯</button>
+
+</div>
+
+<!-- SLIDER -->
+
+<div class="slider" id="slider">
+
+<!-- HOME -->
+
+<div class="slide">
+
+<div class="card hero">
+
+<img src="foto.JPEG.jpeg" alt="Profile">
+
+<h1>Muhammad Shadam Alfito</h1>
+
+<h2>IT Officer | Network Engineer</h2>
+
+<p>
+Experienced in IT Support, Networking, and Infrastructure Management within hospitality and government sectors.
+</p>
+
+</div>
+
+</div>
+
+<!-- ABOUT -->
+
+<div class="slide">
+
+<div class="card">
+
+<h2 class="title">About Me</h2>
+
+<p><strong>Name :</strong> Nuhammad Shadam Alfito</p>
+
+<p><strong>Place & Date of Birth :</strong> Depok, 16 November 2005</p>
+
+<p><strong>Occupation :</strong> IT Officer</p>
+
+</div>
+
+</div>
+
+<!-- EDUCATION -->
+
+<div class="slide">
+
+<div class="card">
+
+<h2 class="title">Education</h2>
+
+<h3>SMK Negeri 2 Depok (Computer & Network Engineer)</h3>
+
+<p>2021 - 2024</p>
+
+<br>
+
+<h3>Pamulang University (Informatics Engineer)</h3>
+
+<p>2024 - Present</p>
+
+</div>
+
+</div>
+
+<!-- EXPERIENCE -->
+
+<div class="slide">
+
+<div class="card">
+
+<h2 class="title">Work Experience</h2>
+
+<h3>The Dharmawangsa Jakarta (January 2023 - July 2023)</h3>
+<p>January 2023 - July 2023</p>
+<p>IT Officer</p>
+
+<br>
+
+<h3>Sheraton Grand Jakarta </h3>
+<p>February 2025 - April 2026</p>
+<p>IT Officer</p>
+
+<br>
+
+<h3>PT Multi Integra Digital </h3>
+<p>May 2026 - Present</p>
+<p>Engineer On Site NTMC Polri</p>
+
+</div>
+
+</div>
+
+<!-- SKILLS -->
+
+<div class="slide">
+
+<div class="card">
+
+<h2 class="title">Skills</h2>
+
+<div class="skills">
+
+<div class="skill">Networking</div>
+<div class="skill">Mikrotik</div>
+<div class="skill">IT Support</div>
+<div class="skill">Cisco</div>
+<div class="skill">Windows Server</div>
+<div class="skill">Troubleshooting</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let currentSlide = 0;
+
+const slider = document.getElementById("slider");
+
+const totalSlides = document.querySelectorAll(".slide").length;
+
+/* NEXT */
+
+function nextSlide(){
+
+    currentSlide++;
+
+    if(currentSlide >= totalSlides){
+        currentSlide = 0;
+    }
+
+    updateSlide();
+
+}
+
+/* PREV */
+
+function prevSlide(){
+
+    currentSlide--;
+
+    if(currentSlide < 0){
+        currentSlide = totalSlides - 1;
+    }
+
+    updateSlide();
+
+}
+
+/* UPDATE */
+
+function updateSlide(){
+
+    slider.style.transform =
+    `translateX(-${currentSlide * 100}vw)`;
+
+}
+
+/* SEARCH */
+
+function searchSlide(){
+
+    let keyword =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+    let slides =
+    document.querySelectorAll(".slide");
+
+    slides.forEach((slide,index)=>{
+
+        let text =
+        slide.innerText.toLowerCase();
+
+        if(text.includes(keyword) && keyword !== ""){
+
+            currentSlide = index;
+
+            updateSlide();
+
+        }
+
+    });
+
+}
+
+/* KEYBOARD */
+
+document.addEventListener("keydown",function(e){
+
+    if(e.key === "ArrowRight"){
+        nextSlide();
+    }
+
+    if(e.key === "ArrowLeft"){
+        prevSlide();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
